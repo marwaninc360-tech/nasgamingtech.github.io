@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nas Gaming Tech | Gaming Repairs & Performance Solutions</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #000000;
+      color: #f0f0f0;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Electric blue accent */
+    :root {
+      --electric-blue: #00c3ff;
+      --electric-glow: rgba(0, 195, 255, 0.25);
+      --dark-card: #0f0f0f;
+      --gray-dark: #1a1a1a;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      color: var(--electric-blue);
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--electric-blue);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--electric-blue);
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0, 195, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #00a3db;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 195, 255, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--electric-blue);
+      color: var(--electric-blue);
+    }
+
+    .btn-outline:hover {
+      background: var(--electric-blue);
+      color: #000;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #000;
+      border: none;
+    }
+
+    .btn-wa:hover {
+      background: #20b859;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(to right, #fff, var(--electric-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #bbb;
+      max-width: 700px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+      letter-spacing: -0.3px;
+    }
+
+    .section-title span {
+      color: var(--electric-blue);
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      border-radius: 28px;
+      padding: 30px 24px;
+      transition: transform 0.2s, border 0.2s;
+      border: 1px solid #252525;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--electric-blue);
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    /* Why choose us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      background: #0a0a0a;
+      border-radius: 48px;
+      padding: 40px 32px;
+      border: 1px solid #222;
+    }
+
+    .why-item {
+      text-align: center;
+    }
+
+    .why-item .check {
+      font-size: 2rem;
+      color: var(--electric-blue);
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    /* about */
+    .about-text {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      background: #0b0b0b;
+      padding: 48px 32px;
+      border-radius: 48px;
+      border: 1px solid #222;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    /* gallery placeholders */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-item {
+      background: #111;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 1 / 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #2a2a2a;
+      transition: 0.2s;
+    }
+
+    .gallery-placeholder {
+      background: #1a1a1a;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .gallery-placeholder span:first-child {
+      font-size: 3rem;
+      opacity: 0.6;
+    }
+
+    /* contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: #0c0c0c;
+      border-radius: 40px;
+      padding: 40px;
+      border: 1px solid #222;
+    }
+
+    .contact-details p {
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-details a {
+      color: var(--electric-blue);
+      text-decoration: none;
+    }
+
+    .map-container {
+      border-radius: 28px;
+      overflow: hidden;
+      height: 260px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      transition: 0.2s;
+      z-index: 99;
+    }
+
+    .wa-float a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.05);
+      background: #1ebc57;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 24px 32px;
+      border-top: 1px solid #1f1f1f;
+      margin-top: 60px;
+      color: #666;
+    }
+
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- floating whatsapp button -->
+<div class="wa-float">
+  <a href="https://wa.me/233551659683?text=Hello%20Nas%20Gaming%20Tech,%20I%20need%20gaming%20repair%20support" target="_blank" rel="noopener noreferrer">
+    💬
+  </a>
+</div>
+
+<!-- navigation -->
+<div class="container">
+  <div class="navbar">
+    <div class="logo">NAS<span>GAMING</span> TECH</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Hero section -->
+<section id="home">
+  <div class="container hero">
+    <h1>Professional Gaming Console & Laptop Solutions</h1>
+    <p>Sales of consoles and gaming laptops, repairs, game installations, optimization, and gaming tech support for all gamers.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">Contact Us</a>
+      <a href="#contact" class="btn btn-outline">Book Repair</a>
+      <a href="https://wa.me/233551659683?text=Hi%20Nas%20Gaming%20Tech,%20I%20need%20support" target="_blank" class="btn btn-wa">WhatsApp Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+  <div class="container" style="padding: 40px 24px 60px;">
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎮</div>
+        <h3>Console & Accessories Repairs</h3>
+        <p>We repair gaming consoles and accessories including overheating, software issues, thermal paste replacement, controller faults, and system maintenance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>Sales of consoles</h3>
+        <p>We sell PlayStation and Xbox Consoles and Accessories. Latest and pre-owned units available with warranty.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💿</div>
+        <h3>Game Installation</h3>
+        <p>We install games for PlayStation, Xbox, gaming laptops, and desktop PCs with professional setup and support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Gaming Laptop & PC Optimization</h3>
+        <p>Performance tuning, Windows installation, software fixes, cleanup, and optimization for smoother gaming experience.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💾</div>
+        <h3>Storage & Game Drive Solutions</h3>
+        <p>Sales of HDDs and SSDs with installed games for jailbroken PS4 consoles and gaming systems.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Game Modifications</h3>
+        <p>Customization and special game setups are available upon request and may include additional service fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why choose us -->
+<div class="container">
+  <div style="margin: 20px 0 40px;">
+    <h2 class="section-title">Why <span>Gamers Choose Us</span></h2>
+    <div class="why-grid">
+      <div class="why-item"><div class="check">⚡</div><h4>Fast & reliable repairs</h4></div>
+      <div class="why-item"><div class="check">🎧</div><h4>Professional gaming expertise</h4></div>
+      <div class="why-item"><div class="check">💰</div><h4>Affordable service solutions</h4></div>
+      <div class="why-item"><div class="check">🚚</div><h4>Delivery availability</h4></div>
+      <div class="why-item"><div class="check">📞</div><h4>Convenient customer support</h4></div>
+      <div class="why-item"><div class="check">🛡️</div><h4>Trusted console maintenance</h4></div>
+      <div class="why-item"><div class="check">⚙️</div><h4>Reliable troubleshooting & optimization</h4></div>
+    </div>
+  </div>
+</div>
+
+<!-- About section -->
+<section id="about">
+  <div class="container" style="padding: 20px 24px 40px;">
+    <h2 class="section-title">About <span>Nas Gaming Tech</span></h2>
+    <div class="about-text">
+      <p>Nas Gaming Tech was created with a passion for gaming and technology. We focus on providing reliable gaming console repairs, game installations, optimization services, and gaming device solutions for gamers who want quality service and dependable support.</p>
+      <p>Our goal is to help gamers enjoy smooth performance, reliable systems, and affordable gaming tech solutions without stress. From console repairs to gaming laptop support and installations, we are committed to delivering professional service with convenience and customer satisfaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section (placeholders) -->
+<section id="gallery">
+  <div class="container" style="padding: 20px 24px 60px;">
+    <h2 class="section-title">Repair & <span>Build Gallery</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-placeholder"><span>🖥️</span> Before/After cleaning</div></div>
+      <div class="gallery-item"><div class="gallery-placeholder"><span>🔧</span> Console repair process</div></div>
+      <div class="gallery-item"><div class="gallery-placeholder"><span>🌡️</span> Thermal paste replacement</div></div>
+      <div class="gallery-item"><div class="gallery-placeholder"><span>🎮</span> Controller repair close-up</div></div>
+      <div class="gallery-item"><div class="gallery-placeholder"><span>💾</span> SSD/HDD upgrades</div></div>
+      <div class="gallery-item"><div class="gallery-placeholder"><span>🕹️</span> Gaming setup displays</div></div>
+    </div>
+    <p style="text-align:center; margin-top: 28px; color:#aaa; font-size:0.85rem;">📸 Replace these placeholders with your actual repair photos, before/after shots, and customer builds.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="container" style="padding: 20px 24px 60px;">
+    <h2 class="section-title">Contact <span>Nas Gaming Tech</span></h2>
+    <div class="contact-grid">
+      <div class="contact-details">
+        <p>📞 <strong>Phone:</strong><br> +233 55 165 9683<br> +233 50 670 6291<br> +233 53 191 0223</p>
+        <p>💬 <strong>WhatsApp:</strong><br> <a href="https://wa.me/233551659683" target="_blank">+233 55 165 9683</a> — Click to chat</p>
+        <p>🕒 <strong>Working Hours:</strong><br> 8:00 AM – 7:00 PM (Daily)</p>
+        <p>📍 <strong>Location:</strong><br> <a href="https://maps.app.goo.gl/dNHxMjDgjBKSZABn6?g_st=iwb" target="_blank" rel="noopener">Open Google Maps →</a></p>
+        <div style="margin-top: 20px;">
+          <a href="https://wa.me/233551659683?text=Book%20my%20repair%20-%20NAS%20Gaming%20Tech" class="btn btn-primary" style="background:#25D366; color:black;">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-container">
+          <iframe src="https://maps.google.com/maps?q=6.6666,-1.6163&z=12&output=embed" title="Nas Gaming Tech Location" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p style="font-size:0.75rem; margin-top: 12px; color:#6c6c6c;">📍 Accurate map area – exact location shared on request or via Google Maps link</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nas Gaming Tech — Gaming Repairs & Performance Solutions. All rights reserved.</p>
+  <p style="margin-top: 10px;">Professional Console, Laptop & Gaming Support • Accra / Kumasi & delivery available</p>
+</footer>
+
+<!-- quick scroll smoothing + any fallback -->
+<script>
+  // smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
